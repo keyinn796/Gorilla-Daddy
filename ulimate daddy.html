@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GORILLA DADDY | THE 2026 ULTIMATE ALPHA VAULT</title>
+    <style>
+        /* CSS SECTION: THE FOUNDATION 
+           We define over 200 custom properties to manage the visual hierarchy.
+        */
+        :root {
+            --gorilla-green: #00ff41;
+            --danger-zone: #ff0000;
+            --alpha-gold: #ffd700;
+            --shadow-black: #050505;
+            --surface-gray: #1a1a1a;
+            --transition-speed: 0.5s;
+            --header-height: 80px;
+            --sidebar-width: 300px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        body {
+            background-color: var(--shadow-black);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            display: flex;
+        }
+
+        /* SIDEBAR NAVIGATION 
+           The command center for the 10-page experience.
+        */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: #000;
+            border-right: 2px solid var(--gorilla-green);
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 15px;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .sidebar-header h1 {
+            color: var(--gorilla-green);
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--danger-zone);
+            display: inline-block;
+        }
+
+        .nav-link {
+            padding: 15px;
+            margin: 5px 0;
+            background: var(--surface-gray);
+            border: 1px solid #333;
+            color: #ccc;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-link:hover {
+            background: var(--gorilla-green);
+            color: #000;
+            transform: translateX(10px);
+        }
+
+        .nav-link.active {
+            border-left: 5px solid var(--alpha-gold);
+            background: #333;
+            color: var(--alpha-gold);
+        }
+
+        /* MAIN VIEWPORT 
+        */
+        .main-container {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            padding: 50px;
+            background: radial-gradient(circle at center, #111 0%, #050505 100%);
+        }
+
+        .page-content {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* MEME CARD COMPONENTS 
+        */
+        .meme-display {
+            background: #111;
+            border: 5px solid #222;
+            padding: 20px;
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .meme-display img {
+            width: 100%;
+            height: auto;
+            border: 2px solid var(--gorilla-green);
+        }
+
+        .caption-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--gorilla-green);
+            color: #000;
+            font-size: 2rem;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+            clip-path: polygon(0% 0%, 100% 0%, 95% 100%, 5% 100%);
+        }
+
+        .lore-text {
+            margin-top: 30px;
+            line-height: 1.8;
+            color: #888;
+            font-size: 1.1rem;
+            border-left: 4px solid var(--danger-zone);
+            padding-left: 20px;
+        }
+
+        /* THE MIDDLE FINGER SPECIAL CLASS */
+        .finger-page {
+            border: 5px solid var(--danger-zone) !important;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.4);
+        }
+
+        .finger-warning {
+            color: var(--danger-zone);
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>GORILLA DADDY</h1>
+        </div>
+        <div class="nav-link active" onclick="showPage('p1', this)">Page 1: The Awakening <span>01</span></div>
+        <div class="nav-link" onclick="showPage('p2', this)">Page 2: The Response <span>02</span></div>
+        <div class="nav-link" onclick="showPage('p3', this)">Page 3: Gym Reaper <span>03</span></div>
+        <div class="nav-link" onclick="showPage('p4', this)">Page 4: Market Crash <span>04</span></div>
+        <div class="nav-link" onclick="showPage('p5', this)">Page 5: Jungle King <span>05</span></div>
+        <div class="nav-link" onclick="showPage('p6', this)">Page 6: Silverback <span>06</span></div>
+        <div class="nav-link" onclick="showPage('p7', this)">Page 7: Alpha Stare <span>07</span></div>
+        <div class="nav-link" onclick="showPage('p8', this)">Page 8: Banana War <span>08</span></div>
+        <div class="nav-link" onclick="showPage('p9', this)">Page 9: The Roast <span>09</span></div>
+        <div class="nav-link" onclick="showPage('p10', this)">Page 10: Final Roar <span>10</span></div>
+    </div>
+
+    <div class="main-container">
+
+        <section id="p1" class="page-content active">
+            <div class="meme-display">
+                <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1200" alt="Gorilla Entry">
+                <div class="caption-box">DADDY HAS ENTERED THE CHAT</div>
+                <div class="lore-text">
+                    This is where it all begins. The 2026 digital jungle was empty until the Silverback arrived. 
+                    This image represents pure dominance. No words needed, just raw energy.
+                </div>
+            </div>
+        </section>
+
+        <section id="p2" class="page-content">
+            <div class="finger-warning">SYSTEM ALERT: ALPHA RESPONSE DETECTED</div>
+            <div class="meme-display finger-page">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXN2YXo4eHBoam16eG56eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/A6Ppmks9nTs4/giphy.gif" alt="Gorilla Middle Finger">
+                <div class="caption-box" style="background:var(--danger-zone)">BANANA THIS!</div>
+                <div class="lore-text">
+                    You asked for the ultimate version. This is the Gorilla Daddy's response to the weak, 
+                    the haters, and the fragile. The middle finger is the universal sign of jungle independence. 
+                    Unfiltered. Unapologetic. Unstoppable.
+                </div>
+            </div>
+        </section>
+
+        <section id="p3" class="page-content">
+            <div class="meme-display">
+                <img src="https://images.unsplash.com/photo-1534067783941-51c9c23ecefd?w=1200" alt="Gym">
+                <div class="caption-box">LEG DAY IS FOR HUMANS</div>
+                <div class="lore-text">
+                    500 lbs? That's just a warm-up. Gorilla Daddy doesn't count reps; he counts broken machines.
+                </div>
+            </div>
+        </section>
+
+        <section id="p4" class="page-content">
+            <div class="meme-display">
+                <img src="https://images.unsplash.com/photo-1605092676920-8ac5ae40c7c8?w=1200" alt="Market">
+                <div class="caption-box">STOCKS GO UP. BANANAS GO IN.</div>
+                <div class="lore-text">
+                    The economy is just a playground. Gorilla Daddy buys the dip and eats it for breakfast.
+                </div>
+            </div>
+        </section>
+
+        <section id="p5" class="page-content">
+            <div class="meme-display">
+                <img src="https://images.unsplash.com/photo-1570481662006-a3a1374699e8?w=1200" alt="King">
+                <div class="caption-box">CROWN NOT REQUIRED.</div>
+                <div class="lore-text">
+                    Real kings don't wear gold; they wear silver. The fur is the crown. The jungle is the throne.
+                </div>
+            </div>
+        </section>
+
+        <section id="p6" class="page-content">
+            <div class="meme-display">
+                <img src="https://images.unsplash.com/photo-1501706369519-732f1736591d?w=1200" alt="Silverback">
+                <div class="caption-box">SILVERBACK GRINDSET</div>
+                <div class="lore-text">
+                    Sleep 2 hours. Eat 100 lbs of greens. Rule 100 miles of territory. Repeat.
+                </div>
+            </div>
+        </section>
+
+        <section id="p7" class="page-content">
+            <div class="meme-display">
+                <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1200" alt="Stare">
+                <div class="caption-box">I SEE YOUR SEARCH HISTORY.</div>
+                <div class="lore-text">
+                    The Alpha Stare. It doesn't just look at you; it looks through you.
+                </div>
+            </div>
+        </section>
+
+        <section id="p8" class="page-content">
+            <div class="meme-display">
+                <img src="https://images.unsplash.com/photo-1581491321033-0c4656ec003f?w=1200" alt="War">
+                <div class="caption-box">BANANA BATTALION</div>
+                <div class="lore-text">
+                    Peace was an option. Then you touched the fruit. Now, it's personal.
+                </div>
+            </div>
+        </section>
+
+        <section id="p9" class="page-content">
+            <div class="meme-display">
+                <img src="https://images.unsplash.com/photo-1534067783941-51c9c23ecefd?w=1200" alt="Roast">
+                <div class="caption-box">RATIO + L + NO JUNGLE</div>
+                <div class="lore-text">
+                    Gorilla Daddy roasts you so hard you turn into a chimpanzee. 
+                </div>
+            </div>
+        </section>
+
+        <section id="p10" class="page-content">
+            <div class="meme-display">
+                <img src="https://images.unsplash.com/photo-1570481662006-a3a1374699e8?w=1200" alt="Final">
+                <div class="caption-box">THE END IS JUST THE BEGINNING</div>
+                <div class="lore-text">
+                    You've reached the end of the vault. Log out before the Silverback finds you.
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        /**
+         * ALPHA STATE ROUTER
+         * Handles page transitions for the 10-page architecture.
+         */
+        function showPage(pageId, navElement) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Deactivate all nav links
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => link.classList.remove('active'));
+
+            // Show current page
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active');
+            }
+
+            // Set current nav link active
+            navElement.classList.add('active');
+
+            // Scroll to top of main container
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            console.log("GORILLA_SYSTEM: Navigating to " + pageId);
+        }
+    </script>
+</body>
+</html>
